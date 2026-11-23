@@ -29,7 +29,7 @@ format: ## Format with ruff
 test: ## Run pytest (ignore exit code 5 = "no tests collected")
 	$(PYTEST) || [ $$? -eq 5 ]
 
-run: ## Run the target configured in run.py
+run: ## List the targets configured in run.py
 	$(PY) run.py
 
 clean: ## Remove caches
