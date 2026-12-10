@@ -18,6 +18,8 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
+import uvicorn
+
 ROOT = Path(__file__).resolve().parent
 
 TARGETS: dict[str, str] = {
@@ -84,8 +86,6 @@ def dispatch(name: str, args: list[str]) -> int:
         return result if isinstance(result, int) else 0
 
     # Module path -> ASGI app object; serve it with uvicorn.
-    import uvicorn  # local import: only needed when actually serving
-
     obj = _load_by_module(target, attr)
     if not callable(obj):
         raise TypeError(

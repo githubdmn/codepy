@@ -11,7 +11,7 @@ is a sketch, and all of it is mine to learn from.
 git clone https://github.com/<you>/codepy.git
 cd codepy
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -e ".[dev]"   # runtime deps (incl. uvicorn) + dev tools
 make test      # run the fast suite
 make lint      # lint and type-check
 ```
