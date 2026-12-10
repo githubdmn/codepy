@@ -11,9 +11,10 @@ help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "%-14s %s\n", $$1, $$2}'
 
 setup: ## Create venv and install deps (editable, with dev extras)
-	$(PY) -m venv $(VENV)
+	python3 -m venv $(VENV)
 	$(PIP) install --upgrade pip
 	$(PIP) install -e ".[dev]"
+	$(PIP) install -e "./03-web/fastapi/fastapi-fundamentals[dev]"
 
 lint: ## Run ruff + mypy
 	$(RUFF) check .
