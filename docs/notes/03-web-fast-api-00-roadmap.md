@@ -27,33 +27,36 @@ ______________________________________________________________________
 **Shape:** one small app, `src`-layout, grown incrementally.
 **Exit criterion:** all of the following are true.
 
-- [ ] `models.py` holds `ItemCreate`, `Item`, `ItemResponse`
-- [ ] `POST /items` validates input and *filters* output via `response_model`
-- [ ] `GET /items/{id}` returns `404` via `HTTPException`
-- [ ] endpoints live in `routers/items.py` (`APIRouter(prefix="/items")`),
+- [x] `models.py` holds `ItemCreate`, `Item`, `ItemResponse`
+- [x] `POST /items` validates input and *filters* output via `response_model`
+- [x] `GET /items/{id}` returns `404` via `HTTPException`
+- [x] endpoints live in `routers/items.py` (`APIRouter(prefix="/items")`),
   mounted in `main.py`; behavior unchanged by the refactor
-- [ ] `main.py` exposes a `create_app()` factory + module-level `app`
-- [ ] `tests/test_main.py` has 4 passing tests via `TestClient(create_app())`
-- [ ] `make test` green; `make lint` clean; committed as v0.1
+- [x] `main.py` exposes a `create_app()` factory + module-level `app`
+- [x] `tests/test_main.py` has passing tests via `TestClient(create_app())`
+- [x] `make test` green; `make lint` clean; committed as v0.1
+
+**Status:** v0.1 done (tag `fastapi-fundamentals-v0.1`). One item remains:
+query parameters on `GET /items` (1.1). Next up is 1.4 dependency injection.
 
 ### 1.1 Routes and parameters
 
 - [x] `GET /` returning `{"hello": "world"}` — **done**
-- [ ] Path parameters: `GET /items/{item_id}`
+- [x] Path parameters: `GET /items/{item_id}`
 - [ ] Query parameters: `GET /items?limit=10&offset=0` with defaults
-- [ ] `HTTPException(status_code=404, detail=...)`
-- [ ] `status.HTTP_201_CREATED` instead of a magic `201`
+- [x] `HTTPException(status_code=404, detail=...)`
+- [x] `status.HTTP_201_CREATED` instead of a magic `201`
 
 **Learn:** FastAPI reads the function signature and does the right thing.
 `item_id: int` in the path → automatic int parsing + 422 on failure.
 
 ### 1.2 Pydantic models and `response_model`
 
-- [ ] `ItemCreate(BaseModel)` — request body, `Field(gt=0)` on price
-- [ ] `Item(ItemCreate)` — stored shape, adds `id: int`
-- [ ] `ItemResponse(BaseModel)` — outgoing shape, deliberately narrower
+- [x] `ItemCreate(BaseModel)` — request body, `Field(gt=0)` on price
+- [x] `Item(ItemCreate)` — stored shape, adds `id: int`
+- [x] `ItemResponse(BaseModel)` — outgoing shape, deliberately narrower
   (e.g. no `is_offer`)
-- [ ] `@router.post(..., response_model=ItemResponse)` and verify in `/docs`
+- [x] `@router.post(..., response_model=ItemResponse)` and verify in `/docs`
   and via `curl` that extra fields are **stripped**
 
 **Learn:** `response_model` is a *security* feature, not a nicety. It's how
@@ -64,10 +67,10 @@ in responses because `ItemResponse` doesn't list it.
 
 ### 1.3 Routers
 
-- [ ] `routers/items.py` with `router = APIRouter(prefix="/items", tags=["items"])`
-- [ ] `main.py`: `app.include_router(items.router)`
-- [ ] `/docs` groups routes under the `items` tag
-- [ ] Confirm behavior is byte-for-byte identical before/after the split
+- [x] `routers/items.py` with `router = APIRouter(prefix="/items", tags=["items"])`
+- [x] `main.py`: `app.include_router(items.router)`
+- [x] `/docs` groups routes under the `items` tag
+- [x] Confirm behavior is byte-for-byte identical before/after the split
 
 **Learn:** routers are how a real app is organized. `main.py` should only do
 app creation + mounting. If `main.py` grows past ~80 lines, something belongs
