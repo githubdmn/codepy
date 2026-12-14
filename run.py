@@ -88,9 +88,7 @@ def dispatch(name: str, args: list[str]) -> int:
     # Module path -> ASGI app object; serve it with uvicorn.
     obj = _load_by_module(target, attr)
     if not callable(obj):
-        raise TypeError(
-            f"'{target}:{attr}' is not callable and doesn't look like an ASGI app"
-        )
+        raise TypeError(f"'{target}:{attr}' is not callable and doesn't look like an ASGI app")
     uvicorn.run(obj, host=SERVE_HOST, port=SERVE_PORT, reload=False)
     return 0
 
