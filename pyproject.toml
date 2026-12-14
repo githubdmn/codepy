@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "mypy", "pre-commit"]
+dev = ["pytest", "ruff", "mypy", "pre-commit", "mdformat==0.7.*", "mdformat-gfm"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -26,7 +26,7 @@ testpaths = ["01-foundations", "02-scripts", "03-web", "04-databases", "05-netwo
 
 [tool.ruff]
 line-length = 100
-src = ["01-foundations", "02-scripts", "03-web", "04-databases", "05-networking"]
+src = ["01-foundations", "02-scripts", "03-web", "03-web/fastapi/fastapi-fundamentals/src", "04-databases", "05-networking"]
 extend-exclude = [".venv", "07-playground", "archive", "06-experiments"]
 
 [tool.ruff.lint]
