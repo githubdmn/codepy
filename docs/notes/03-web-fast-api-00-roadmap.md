@@ -19,7 +19,7 @@ raised. Learning bottom-up sounds rigorous; it usually just stalls.
 > If it has routes and Pydantic models → `fastapi/`.
 > If it exists to *explain what FastAPI does* → `async-servers/`.
 
----
+______________________________________________________________________
 
 ## Phase 1 — FastAPI fundamentals
 
@@ -111,7 +111,7 @@ is the #1 production FastAPI bug. You will see this again in
 
 **Do not proceed to Phase 2 until this demo is understood.**
 
----
+______________________________________________________________________
 
 ## Phase 2 — async-servers (the substrate)
 
@@ -198,7 +198,7 @@ is the part people get wrong.
 dependency is how you release DB connections / tasks when a streaming client
 goes away — the leak people don't notice until production.
 
----
+______________________________________________________________________
 
 ## Phase 3 — FastAPI with the substrate understood
 
@@ -274,7 +274,7 @@ For each, write a test *and* a one-paragraph README note:
 **Exit:** you can look at any FastAPI service and say, with evidence, how it
 fails. That is proficiency.
 
----
+______________________________________________________________________
 
 ## Progress log
 
